@@ -18,6 +18,9 @@ on:
         required: true
         type: boolean
         default: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-self-hosted.yml']
 
 permissions:
   contents: read
@@ -34,7 +37,7 @@ env:
 
 jobs:
   windows:
-    if: ${{ github.event_name == 'push' || inputs.windows }}
+    if: ${{ inputs.windows }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -97,7 +100,7 @@ jobs:
           retention-days: 14
 
   android:
-    if: ${{ inputs.android }}
+    if: ${{ github.event_name == 'push' || inputs.android }}
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
